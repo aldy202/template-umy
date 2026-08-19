@@ -20,7 +20,7 @@
         'lg:w-64': !collapsed,
     }">
     <div class="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border px-4">
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-2 overflow-hidden">
+        <a href="#" class="flex items-center gap-2 overflow-hidden">
             <span
                 class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">
                 U
@@ -39,7 +39,7 @@
 
     <nav class="flex-1 space-y-1 overflow-y-auto px-2 py-4">
         @foreach ($navigation as $item)
-            href="{{ route($item['route']) }}"
+            <a href="{{ route($item['route']) }}"
             @if ($item['active'])
                 aria-current="page"
             @endif
@@ -55,7 +55,8 @@
     <div class="border-t border-sidebar-border p-2">
         <button type="button" @click="toggleCollapsed()"
             class="hidden w-full items-center justify-center gap-2 rounded-md px-3 py-2 text-sm text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground lg:flex">
-            <x-icon name="chevrons-left" class="h-5 w-5 transition-transform" :class="collapsed ? 'rotate-180' : ''" />
+            <x-icon name="chevrons-left" class="h-5 w-5 transition-transform"
+                x-bind:class="collapsed ? 'rotate-180' : ''" />
             <span x-show="!collapsed" x-cloak>Collapse</span>
         </button>
 
