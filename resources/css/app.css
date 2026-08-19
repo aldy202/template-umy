@@ -1,9 +1,243 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+|--------------------------------------------------------------------------
+| UMY Design System
+|--------------------------------------------------------------------------
+|
+| Primary      : Green
+| Warning      : Yellow
+| Destructive  : Red
+| Base         : White / Neutral
+|
+*/
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        'Geist Variable', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --font-heading:
+        'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+
+    /* Core colors */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    /* Primary */
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    /* Secondary */
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    /* Muted */
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    /* Accent */
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    /* Semantic */
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    /* Form */
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Charts */
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    /* Sidebar */
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground:
+        var(--sidebar-primary-foreground);
+
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground:
+        var(--sidebar-accent-foreground);
+
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Radius */
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+
+    --primary: #00623e;
+    --primary-foreground: #ffffff;
+
+    --secondary: oklch(0.965 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+
+    --muted: oklch(0.965 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+
+    --accent: #e8f2ee;
+    --accent-foreground: #004029;
+
+    --success: #008052;
+    --success-foreground: #ffffff;
+
+    --warning: #ffbf09;
+    --warning-foreground: #3d2d00;
+
+    --info: oklch(0.556 0 0);
+    --info-foreground: #ffffff;
+
+    --destructive: #a62b24;
+    --destructive-foreground: #ffffff;
+
+    --border: oklch(0.90 0 0);
+    --input: oklch(0.90 0 0);
+
+    --ring: #008052;
+
+    --chart-1: #00623e;
+    --chart-2: #008052;
+    --chart-3: #ffbf09;
+    --chart-4: #a62b24;
+    --chart-5: #004029;
+
+    --radius: 0.625rem;
+
+    --sidebar: #ffffff;
+    --sidebar-foreground: oklch(0.205 0 0);
+
+    --sidebar-primary: #00623e;
+    --sidebar-primary-foreground: #ffffff;
+
+    --sidebar-accent: #e8f2ee;
+    --sidebar-accent-foreground: #004029;
+
+    --sidebar-border: oklch(0.90 0 0);
+    --sidebar-ring: #008052;
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+
+    --card: oklch(0.19 0 0);
+    --card-foreground: oklch(0.985 0 0);
+
+    --popover: oklch(0.19 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+
+    --primary: #008052;
+    --primary-foreground: #ffffff;
+
+    --secondary: oklch(0.25 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+
+    --muted: oklch(0.25 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+
+    --accent: #17382d;
+    --accent-foreground: #b8e0ce;
+
+    --success: #008052;
+    --success-foreground: #ffffff;
+
+    --warning: #ffbf09;
+    --warning-foreground: #3d2d00;
+
+    --info: oklch(0.65 0 0);
+    --info-foreground: #ffffff;
+
+    --destructive: #b73029;
+    --destructive-foreground: #ffffff;
+
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: #008052;
+
+    --chart-1: #008052;
+    --chart-2: #00623e;
+    --chart-3: #ffbf09;
+    --chart-4: #b73029;
+    --chart-5: #004029;
+
+    --sidebar: oklch(0.17 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+
+    --sidebar-primary: #008052;
+    --sidebar-primary-foreground: #ffffff;
+
+    --sidebar-accent: #17382d;
+    --sidebar-accent-foreground: #b8e0ce;
+
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: #008052;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
 }
